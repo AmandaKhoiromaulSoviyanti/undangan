@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Undangan Spesial</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      color: #333;
+      padding: 20px;
+    }
+    .container {
+      max-width: 500px;
+      margin: auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+    h1 {
+      color: #c94f7c;
+    }
+    .date {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+    .guest-name {
+      font-size: 20px;
+      margin-top: 20px;
+      color: #555;
+    }
+    img {
+      max-width: 100%;
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+    .countdown {
+      font-size: 24px;
+      margin-top: 20px;
+      font-weight: bold;
+      color: #c94f7c;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Undangan Spesial</h1>
+    <p class="guest-name" id="guestName">Halo, Tamu Undangan</p>
+    <img src="https://source.unsplash.com/500x300/?wedding" alt="Acara">
+    <p class="date">📅 Sabtu, 31 Agustus 2025</p>
+    <p>Tempat: Gedung Serbaguna, Jakarta</p>
+    <div class="countdown" id="countdown"></div>
+    <p>Dengan penuh kebahagiaan kami mengundang Anda untuk hadir di acara spesial kami.</p>
+  </div>
+
+  <script>
+    // Ambil nama dari URL
+    const params = new URLSearchParams(window.location.search);
+    const nama = params.get("nama");
+    const guestNameElement = document.getElementById("guestName");
+    if (nama) {
+      guestNameElement.textContent = `Halo, ${nama}!`;
+    }
+
+    // Countdown ke tanggal acara
+    const eventDate = new Date("Aug 31, 2025 10:00:00").getTime();
+    const countdownElement = document.getElementById("countdown");
+
+    const timer = setInterval(function() {
+      const now = new Date().getTime();
+      const distance = eventDate - now;
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      countdownElement.textContent = `${days} hari ${hours} jam ${minutes} menit ${seconds} detik`;
+
+      if (distance < 0) {
+        clearInterval(timer);
+        countdownElement.textContent = "Acara sedang berlangsung!";
+      }
+    }, 1000);
+  </script>
+</body>
+</html>
